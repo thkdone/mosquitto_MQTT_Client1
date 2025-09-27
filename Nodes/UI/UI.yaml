@@ -252,7 +252,7 @@ Children:
       Type: BaseDataVariableType
       DataType: LocalizedText
       ModellingRule: Optional
-      Value: {"LocaleId":"en-US","Text":"Button1"}
+      Value: {"LocaleId":"en-US","Text":"Publish"}
     - Name: LeftMargin
       Type: BaseVariableType
       DataType: Size
@@ -296,10 +296,66 @@ Children:
               Type: BaseDataVariableType
               DataType: String
               Description: {"NamespaceIndex":11,"TextId":"PublishConfigDescription"}
+              Value: "{\"Topic\":\"Test\",\"QoS\":2,\"Retain\":false}"
             - Name: Payload
               Type: BaseDataVariableType
               DataType: String
               Description: {"NamespaceIndex":11,"TextId":"PublishPayloadDescription"}
+              Children:
+              - Name: StringFormatter1
+                Type: StringFormatter
+                Children:
+                - Name: Format
+                  Type: BaseDataVariableType
+                  DataType: LocalizedText
+                  ReferenceType: HasParameter
+                  ModellingRule: Optional
+                  Value: {"LocaleId":"en-US","Text":"{\n\t\"Records\": [\n\t{\n\t\t\"TagName\": \"{0}\",\n\t\t\"Value\": {1}\n\t},\n\t{\n\t\t\"TagName\": \"{2}\",\n\t\t\"Value\": {3}\n\t}\n\t],\n\t\"Timestamp\": \"{4:o}\"\n}"}
+                - Name: ns=3;Source0
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "/Objects/mosquitto_MQTT_Client1/Model/DataToSend/Variable1@BrowseName"
+                - Name: ns=3;Source1
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "/Objects/mosquitto_MQTT_Client1/Model/DataToSend/Variable1"
+                - Name: ns=3;Source2
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "/Objects/mosquitto_MQTT_Client1/Model/DataToSend/Variable2@BrowseName"
+                - Name: ns=3;Source3
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "/Objects/mosquitto_MQTT_Client1/Model/DataToSend/Variable2"
+                - Name: ns=3;Source4
+                  Type: BaseDataVariableType
+                  DataType: BaseDataType
+                  ReferenceType: HasSource
+                  Children:
+                  - Name: DynamicLink
+                    Type: DynamicLink
+                    DataType: NodePath
+                    Value: "../../../../../../EventArguments/Time"
           - Name: OutputArguments
             Type: BaseObjectType
             Children:
@@ -307,95 +363,6 @@ Children:
               Type: BaseDataVariableType
               DataType: String
               Description: {"NamespaceIndex":11,"TextId":"PublishStatusDescription"}
-      - Name: EventArguments
-        Type: MouseClickEvent
-        Children:
-        - Name: EventId
-          Type: PropertyType
-          DataType: ByteString
-        - Name: EventType
-          Type: PropertyType
-          DataType: NodeId
-        - Name: SourceNode
-          Type: PropertyType
-          DataType: NodeId
-        - Name: SourceName
-          Type: PropertyType
-          DataType: String
-        - Name: Time
-          Type: PropertyType
-          DataType: UtcTime
-        - Name: ReceiveTime
-          Type: PropertyType
-          DataType: UtcTime
-        - Name: Message
-          Type: PropertyType
-          DataType: LocalizedText
-        - Name: Severity
-          Type: PropertyType
-          DataType: UInt16
-  - Name: Button2
-    Type: Button
-    Children:
-    - Name: Text
-      Type: BaseDataVariableType
-      DataType: LocalizedText
-      ModellingRule: Optional
-      Value: {"LocaleId":"en-US","Text":"Button2"}
-    - Name: LeftMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 600.0
-    - Name: TopMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 220.0
-    - Name: MouseClickEventHandler1
-      Type: EventHandler
-      Children:
-      - Name: ListenEventType
-        Type: PropertyType
-        DataType: NodeId
-        Value: "/Types/EventTypes/BaseEventType/MouseEvent/MouseClickEvent"
-      - Name: MethodsToCall
-        Type: BaseObjectType
-        Children:
-        - Name: MethodContainer1
-          Type: BaseObjectType
-          Children:
-          - Name: ns=3;ObjectPointer
-            Type: NodePointer
-            DataType: NodeId
-            Value: "/Objects/mosquitto_MQTT_Client1/MQTT/MosquittoMQTTClient"
-            Children:
-            - Name: Kind
-              Type: PropertyType
-              DataType: NodeId
-              Value: "/Types/ObjectTypes/BaseObjectType"
-          - Name: ns=3;Method
-            Type: BaseDataVariableType
-            DataType: String
-            Value: "Subscribe"
-          - Name: InputArguments
-            Type: BaseObjectType
-            Children:
-            - Name: SubscriberNodeId
-              Type: BaseDataVariableType
-              DataType: NodeId
-              Description: {"NamespaceIndex":11,"TextId":"SubscribeSubscriberNodeIdDescription"}
-            - Name: Config
-              Type: BaseDataVariableType
-              DataType: String
-              Description: {"NamespaceIndex":11,"TextId":"SubscribeConfigDescription"}
-          - Name: OutputArguments
-            Type: BaseObjectType
-            Children:
-            - Name: Statuses
-              Type: BaseDataVariableType
-              DataType: String
-              Description: {"NamespaceIndex":11,"TextId":"SubscribeStatusesDescription"}
       - Name: EventArguments
         Type: MouseClickEvent
         Children:
@@ -497,7 +464,7 @@ Children:
       - Name: DynamicLink
         Type: DynamicLink
         DataType: NodePath
-        Value: "/Objects/mosquitto_MQTT_Client1/Model/DataToReceive/Variable1"
+        Value: "/Objects/mosquitto_MQTT_Client1/Model/DataToSend/Variable2"
         Children:
         - Name: Mode
           Type: BaseVariableType
@@ -513,33 +480,12 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 600.0
-    - Name: TopMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
-      Value: 175.0
-  - Name: Label1
-    Type: Label
-    Children:
-    - Name: Text
-      Type: BaseDataVariableType
-      DataType: LocalizedText
-      Children:
-      - Name: DynamicLink
-        Type: DynamicLink
-        DataType: NodePath
-        Value: "/Objects/mosquitto_MQTT_Client1/Model/DataToSend/Variable2"
-    - Name: LeftMargin
-      Type: BaseVariableType
-      DataType: Size
-      ModellingRule: Optional
       Value: 290.0
     - Name: TopMargin
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 180.0
+      Value: 175.0
   - Name: Label2
     Type: Label
     Children:
@@ -555,11 +501,32 @@ Children:
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 735.0
+      Value: 700.0
     - Name: TopMargin
       Type: BaseVariableType
       DataType: Size
       ModellingRule: Optional
-      Value: 180.0
+      Value: 185.0
+  - Name: Label1
+    Type: Label
+    Children:
+    - Name: Text
+      Type: BaseDataVariableType
+      DataType: LocalizedText
+      Children:
+      - Name: DynamicLink
+        Type: DynamicLink
+        DataType: NodePath
+        Value: "/Objects/mosquitto_MQTT_Client1/Model/DataToReceive/Variable1"
+    - Name: LeftMargin
+      Type: BaseVariableType
+      DataType: Size
+      ModellingRule: Optional
+      Value: 605.0
+    - Name: TopMargin
+      Type: BaseVariableType
+      DataType: Size
+      ModellingRule: Optional
+      Value: 185.0
 - File: Screens/Screens.yaml
 - File: Keyboards/Keyboards.yaml

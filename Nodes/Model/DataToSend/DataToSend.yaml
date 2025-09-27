@@ -6,16 +6,8 @@ Children:
   Id: g=95e257977760f40c8722393ea6d58f64
   Type: BaseDataVariableType
   DataType: Int32
-  Children:
-  - Name: DynamicLink
-    Type: DynamicLink
-    DataType: NodePath
-    Value: "../../../NetLogic/VariablesSimulator/Sine"
-    Children:
-    - Name: Mode
-      Type: BaseVariableType
-      DataType: DynamicLinkMode
-      Value: 2
+  Value: 5
 - Name: Variable2
   Type: BaseDataVariableType
   DataType: Int32
+  Value: 7
