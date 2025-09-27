@@ -1,0 +1,21 @@
+Name: DataToSend
+Id: g=a43238d6f17c08b6aa2d7bf484abd5f0
+Type: FolderType
+Children:
+- Name: Variable1
+  Id: g=95e257977760f40c8722393ea6d58f64
+  Type: BaseDataVariableType
+  DataType: Int32
+  Children:
+  - Name: DynamicLink
+    Type: DynamicLink
+    DataType: NodePath
+    Value: "../../../NetLogic/VariablesSimulator/Sine"
+    Children:
+    - Name: Mode
+      Type: BaseVariableType
+      DataType: DynamicLinkMode
+      Value: 2
+- Name: Variable2
+  Type: BaseDataVariableType
+  DataType: Int32

@@ -1,0 +1,10 @@
+Name: DataToReceive
+Id: g=0ac53755a8b9ae701e002e9306919e4d
+Type: FolderType
+Children:
+- Name: Variable1
+  Type: BaseDataVariableType
+  DataType: Int32
+- Name: Variable2
+  Type: BaseDataVariableType
+  DataType: Int32
